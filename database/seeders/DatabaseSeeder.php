@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Job;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -14,12 +13,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Create a landlord (admin) user
         User::factory()->create([
-            'first_name' => 'John',
-            'last_name' => 'Doe',
-            'email' => 'test@example.com',
+            'name' => 'beverline Landlord',
+            'email' => 'landlord@astraspaces.com',
+            'role' => 'landlord',
+            'password' => bcrypt('password123')
         ]);
-
-        $this->call(JobSeeder::class);
     }
 }

@@ -2,10 +2,8 @@
 
 namespace App\Providers;
 
-use App\Models\Job;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Pagination\Paginator;
+use App\Policies\TenantPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,10 +22,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Model::preventLazyLoading();
+        // Register the TenantPolicy
+        Gate::policy(User::class, TenantPolicy::class);
+    }
+}
+class RouteServiceProvider extends ServiceProvider
+{
+    public const HOME = '/dashboard';
 
-//        Gate::define('edit-job', function (User $user, Job $job) {
-//            return $job->employer->user->is($user);
-//        });
+    public function boot(): void
+    {
+        Route::middleware('auth')->get('/dashboard', function () {
+            if (auth()->user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+            return redirect()->route('dashboard');
+        })->name('dashboard');
     }
 }
